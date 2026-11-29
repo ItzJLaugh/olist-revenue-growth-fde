@@ -1,11 +1,11 @@
-"""Revenue findings: prints the weak points (W1-W8).
+"""Revenue findings: prints the weak points (W1-W8), then the strengths (S1-S6).
 
 Run from the repo root:  uv run python -m fde_agent.findings
 """
 
 import pandas as pd
 
-from fde_agent import weak_points
+from fde_agent import strengths, weak_points
 from fde_agent.context import END, START, Context, Section, build_context, load_all
 
 
@@ -22,6 +22,8 @@ def report(ctx: Context) -> str:
         f" · {len(d):,} delivered orders",
         f"\n{bar}\nWEAK POINTS (revenue leaks)\n{bar}",
         *map(render, weak_points.sections(ctx)),
+        f"\n{bar}\nSTRENGTHS (working better than expected)\n{bar}",
+        *map(render, strengths.sections(ctx)),
     ]
     return "\n".join(out)
 
